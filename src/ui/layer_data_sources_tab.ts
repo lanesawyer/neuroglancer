@@ -596,7 +596,7 @@ export class LayerDataSourcesTab extends Tab {
     if (generation !== this.generation) {
       this.generation = generation;
       const curSeenGeneration = Date.now();
-      const { sourceViews } = this;
+      const { sourceViews, reRender } = this;
       const { layer } = this;
       function* getChildNodes(this: LayerDataSourcesTab) {
         let lastSourceUrlEmpty = true;
@@ -605,9 +605,7 @@ export class LayerDataSourcesTab extends Tab {
           let view = sourceViews.get(source);
           if (view === undefined) {
             view = new DataSourceView(this, source);
-            view.registerDisposer(
-              view.urlInput.dirty.changed.add(this.reRender),
-            );
+            view.registerDisposer(view.urlInput.dirty.changed.add(reRender));
             sourceViews.set(source, view);
           }
           view.seenGeneration = curSeenGeneration;
